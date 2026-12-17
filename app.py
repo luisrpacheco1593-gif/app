@@ -7,18 +7,14 @@ st.title("Reporte de Pedidos Pendientes por Surtir y Facturar")
 
 @st.cache_data(ttl=600)
 def cargar_pedidos():
-    # Si lo corres en tu PC con Windows, usa la línea del DSN:
-    #cadena_conexion = "DSN=CUBO;UID=u101;PWD=vj3ifdklq"
-    
-    # Si lo subes a Streamlit Cloud, descomenta las siguientes líneas y comenta la de arriba:
-     cadena_conexion = (
-         f"DRIVER={st.secrets['DB_DRIVER']};"
-         f"SERVER={st.secrets['DB_SERVER']};"
-         f"PORT={st.secrets['DB_PORT']};"
-         f"DATABASE={st.secrets['DB_NAME']};"
-         f"UID={st.secrets['DB_USER']};"
-         f"PWD={st.secrets['DB_PASS']};"
-     )
+    cadena_conexion = (
+        f"DRIVER={st.secrets['DB_DRIVER']};"
+        f"SERVER={st.secrets['DB_SERVER']};"
+        f"PORT={st.secrets['DB_PORT']};"
+        f"DATABASE={st.secrets['DB_NAME']};"
+        f"UID={st.secrets['DB_USER']};"
+        f"PWD={st.secrets['DB_PASS']};"
+    )
 
     conexion = pyodbc.connect(cadena_conexion)
     
