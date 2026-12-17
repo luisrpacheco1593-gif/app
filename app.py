@@ -1,5 +1,5 @@
 import streamlit as st
-import pyodbc
+import pymysql
 import pandas as pd
 
 st.set_page_config(page_title="Pedidos Pendientes", layout="wide")
@@ -7,16 +7,13 @@ st.title("Reporte de Pedidos Pendientes por Surtir y Facturar")
 
 @st.cache_data(ttl=600)
 def cargar_pedidos():
-    cadena_conexion = (
-        f"DRIVER={st.secrets['DB_DRIVER']};"
-        f"SERVER={st.secrets['DB_SERVER']};"
-        f"PORT={st.secrets['DB_PORT']};"
-        f"DATABASE={st.secrets['DB_NAME']};"
-        f"UID={st.secrets['DB_USER']};"
-        f"PWD={st.secrets['DB_PASS']};"
+    conexion = pymysql.connect(
+        host=st.secrets["DB_SERVER"],
+        port=int(st.secrets["DB_PORT"]),
+        user=st.secrets["DB_USER"],
+        password=st.secrets["DB_PASS"],
+        database=st.secrets["DB_NAME"]
     )
-
-    conexion = pyodbc.connect(cadena_conexion)
     
     consulta = """
         SELECT 
